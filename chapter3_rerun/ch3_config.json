@@ -1,0 +1,65 @@
+{
+  "_comment": "Defaults reproduce the as-run CPESE-era setup (commits 0fe273c / daa68ab). See README.md for where each value comes from.",
+
+  "start_date": "2024-02-28",
+  "timezone": "Australia/Melbourne",
+  "period_min": 5,
+  "voltage_v": 415,
+  "battery_max_kw": 11,
+  "evse_type": "AeroVironment",
+  "evse_per_line": {"AB": 2, "BC": 3, "CA": 3},
+
+  "capacities_kw": [30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85],
+  "currents_capacity_kw": 45,
+
+  "solver": "MOSEK",
+  "quantize": true,
+  "reallocate": false,
+  "peak_limit_a": 200,
+  "constraint_type": "SOC",
+
+  "tariff": "sce",
+  "flat_price": null,
+  "sigma": 1000,
+  "sigma_high": null,
+  "omega": 1e-11,
+  "regulariser": "equal_share",
+  "unplug_threshold_pct": 0.30,
+
+  "session_file": "data/sessions_asrun_20.csv",
+  "priority_scenario1": ["session_5", "session_2", "session_19", "session_0", "session_6"],
+  "scenario2": {
+    "_comment": "PLACEHOLDER. No Scenario 2 priority list exists in the repo. Scenario 1 list plus extra sessions drawn with this seed until the fraction is reached.",
+    "enabled": true,
+    "fraction": 0.35,
+    "seed": 2024
+  },
+  "station_seeds": [0],
+
+  "seeds_mode": {
+    "seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+    "capacities_kw": [40, 60, 85],
+    "sessions_per_day": 20,
+    "priority_fraction": 0.20,
+    "queues": ["fcfs", "aq", "edf", "aq_priority"]
+  },
+  "edf_mode": {
+    "queues": ["fcfs", "edf", "aq", "aq_priority"]
+  },
+  "sensitivity_mode": {
+    "capacities_kw": [40, 45, 60],
+    "tariffs": ["sce", "aud_fig32", "flat"],
+    "sigmas": [700, 875, 1050],
+    "queues": ["fcfs", "aq"]
+  },
+  "thesis_variant_mode": {
+    "_comment": "What the thesis text describes but the as-run code does not do: priority admission, sigma_high > sigma, smoothing regulariser, 30 % unplug threshold, AUD tariff.",
+    "sigma": 700,
+    "sigma_high": 1050,
+    "regulariser": "smooth",
+    "omega": 1e-11,
+    "unplug_threshold_pct": 30,
+    "tariff": "aud_fig32",
+    "queues": ["fcfs", "aq", "aq_priority"]
+  }
+}
