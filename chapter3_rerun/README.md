@@ -5,17 +5,52 @@ the adaptive queue) from the code that produced the CPESE paper, and writes tidy
 CSVs. Defaults reproduce the notebooks as they were run. Everything the thesis
 text describes but the notebooks did not do is available as an opt-in option.
 
-## Install and run
+## Final thesis runs (Windows)
+
+You need Git, [uv](https://docs.astral.sh/uv/) and a MOSEK licence file at
+`C:\Users\<you>\mosek\mosek.lic`. uv installs Python 3.9 by itself. In PowerShell:
+
+```powershell
+winget install --id=astral-sh.uv -e      # once; then open a new PowerShell window
+git clone --branch ch3-rerun-script https://github.com/kamareee/acn-ev-simulation.git
+cd acn-ev-simulation\chapter3_rerun
+uv sync                                                # installs everything
+uv run python run_ch3.py --mode final --quick          # short test, 46 runs
+uv run python run_ch3.py --mode final                  # full run, 1,754 runs
+uv run python plot_ch3_figures.py                      # figures and tables
+```
+
+- The script first checks that MOSEK works and stops with a message if it does not.
+- Ctrl+C stops it. The same command continues from where it stopped, and also
+  retries failed runs. Do not `git pull` or edit files halfway: runs made with
+  different code or settings are done again.
+- `--workers 4` sets how many runs go at the same time (default: half the CPU
+  threads, at most 8).
+- The end result is one file, `..\results\ch3_rerun\ch3_final_MOSEK.zip`. If its
+  name has `INCOMPLETE` in it, some runs failed.
+- The same commands work on Linux and Intel Macs. On Apple Silicon, `ecos`,
+  `pandas`, `osqp` and `scs` have no ready-made builds, so use an Intel Python:
+  `uv sync --python cpython-3.9-macos-x86_64-none`.
+
+What `--mode final` runs (settings: `final_mode` in `ch3_config.json`):
+
+| part | what |
+| --- | --- |
+| A | 30 random days (`data/random_days_30.csv`) x 6 capacities x 4 queue rules, 20 % and 35 % priority. FCFS, EDF and uncontrolled ignore the priority list, so one run is reported for both shares |
+| B | the original CPESE day with the original SCE prices, 5 station draws, Scenario 1 only |
+| C | time-of-use against flat price x sigma 700, 875, 1050 on 5 random days |
+| D | phase currents and per-EV rates at 45 kW |
+| X | even-sharing term off, same days as C |
+
+A, C, D and X use the Chapter 4 tariff (`aud_ch4`): 0.18 AUD/kWh 22:00-07:00,
+0.21 07:00-15:00 and 21:00-22:00, 0.32 15:00-21:00. "AQ-MPC" in the figures is
+the `aq_priority` queue, which is the method the thesis text describes.
+
+## Earlier modes
 
 ```bash
-# Python 3.9.13 (see .python-version). requirements.txt is UTF-16 encoded;
-# pip reads it fine, but convert it if a tool complains:
-#   iconv -f utf-16 -t utf-8 requirements.txt > req-utf8.txt
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt          # acnportal, adacharge, cvxpy 1.3.0, Mosek 10.0.34
-cd chapter3_rerun
-python run_ch3.py --mode asrun --with-heuristics   # MOSEK, as in the notebooks
-python run_ch3.py --mode all                        # every mode below
+uv run python run_ch3.py --mode asrun --with-heuristics   # as in the notebooks
+uv run python run_ch3.py --mode all                       # every older mode below
 ```
 
 No MOSEK licence? Add `--solver ECOS` (or `SCS`). Numbers move by up to about
@@ -98,6 +133,9 @@ These hold for the as-run code. The thesis-text version of each is an option.
 
 ## Open questions for Kamar
 
+Answered in December 2026: Scenario 2 is dropped, 0.30 % is kept, and the final
+runs use the Chapter 4 tariff. The notes below are kept as a record.
+
 1. **Scenario 2 list.** No Scenario 2 priority list exists in the repo. The
    script draws a placeholder (35 % of sessions, seed 2024, keeping the
    Scenario 1 five). Replace `scenario2` in `ch3_config.json` if you have the
@@ -117,8 +155,4 @@ Every mode ran end to end with ECOS. The outputs are in `smoke_test_ecos/`,
 and `smoke_test_ecos/FINDINGS.md` sets out what they say about each Chapter 3
 claim. MPC fleet energy reruns within 0.8 percentage points of the numbers
 stored in the notebooks (`smoke_test_ecos/comparison_to_notebooks.csv`).
-Final numbers need a MOSEK run:
-
-```bash
-python run_ch3.py --mode all
-```
+Final numbers need a MOSEK run: `uv run python run_ch3.py --mode final`.

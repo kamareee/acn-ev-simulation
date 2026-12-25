@@ -75,6 +75,19 @@ AUD_FIG32_STEPS = [
 ]
 
 
+# The tariff used for the final Chapter 3 runs: the Chapter 4 tariff, so both
+# chapters use the same prices. Source: kamareee/aqps-ev-simulation, commit
+# 1e920c6, config/experiments.yaml; the paper there cites Nimalsiri et al. (2021).
+# Hours are local clock hours of the simulated day. Same prices every day.
+AUD_CH4_STEPS = [
+    (0.0, 0.18),   # off-peak 22:00 - 07:00
+    (7.0, 0.21),   # shoulder 07:00 - 15:00
+    (15.0, 0.32),  # peak 15:00 - 21:00
+    (21.0, 0.21),  # shoulder 21:00 - 22:00
+    (22.0, 0.18),
+]
+
+
 def make_tariff(kind, flat_price=None):
     """Return (tariff_object, currency_label)."""
     if kind == "sce":
@@ -82,6 +95,8 @@ def make_tariff(kind, flat_price=None):
         from acnportal.signals.tariffs.tou_tariff import TimeOfUseTariff
 
         return TimeOfUseTariff("sce_tou_ev_4_march_2019"), "USD"
+    if kind == "aud_ch4":
+        return StepTariff("aud_ch4", AUD_CH4_STEPS), "AUD"
     if kind == "aud_fig32":
         return StepTariff("aud_fig32", AUD_FIG32_STEPS), "AUD"
     if kind == "flat":
@@ -231,3 +246,17 @@ class TimedAdaptiveSchedulingAlgorithm(ada.AdaptiveSchedulingAlgorithm):
                 (self.interface.current_time, len(active_sessions), time.perf_counter() - t0)
             )
         return out
+
+
+def log_occupancy(sim):
+    """Record which EV is at which charger in each step (does not change the run)."""
+    sim.occupancy_log = []
+    original = sim.network.update_pilots
+
+    def update_pilots(pilots, i, period):
+        for sid, evse in sim.network._EVSEs.items():
+            if evse.ev is not None:
+                sim.occupancy_log.append((i, sid, evse.ev.session_id))
+        return original(pilots, i, period)
+
+    sim.network.update_pilots = update_pilots

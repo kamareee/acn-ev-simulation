@@ -2,6 +2,7 @@
 
 Run from the chapter3_rerun/ folder:
 
+    python run_ch3.py --mode final            # the thesis runs (R3-A to R3-D), one zip at the end
     python run_ch3.py --mode asrun            # as-run setup, Scenario 1 (+ placeholder Scenario 2)
     python run_ch3.py --mode edf              # S3-2: FCFS vs EDF vs AQ queues, same MPC
     python run_ch3.py --mode seeds            # S3-3: 10 GMM seeds x 3 capacities
@@ -189,7 +190,7 @@ def build_algorithm(alg, spec, cfg):
 # ---------------------------------------------------------------------------
 # One simulation
 # ---------------------------------------------------------------------------
-def run_one(spec, cfg):
+def run_one(spec, cfg, log_occupancy=False):
     tz = pytz.timezone(cfg["timezone"])
     start = tz.localize(datetime.strptime(cfg["start_date"], "%Y-%m-%d"))
     queue = spec["queue"]
@@ -208,6 +209,8 @@ def run_one(spec, cfg):
         sim.high_priority_ev_sessions = list(spec["priority"])  # simulator mutates this list
         sim.unplug_threshold_pct = spec["unplug_threshold_pct"]
 
+    if log_occupancy:
+        ext.log_occupancy(sim)
     random.seed(spec["station_seed"])  # StochasticNetwork picks a free EVSE with random.choice
     t0 = time.perf_counter()
     with warnings.catch_warnings():
@@ -467,7 +470,7 @@ def compare_to_notebooks(runs, out_path):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--mode", default="asrun",
-                    choices=["asrun", "edf", "seeds", "sensitivity", "thesis_variant", "all"])
+                    choices=["asrun", "edf", "seeds", "sensitivity", "thesis_variant", "all", "final"])
     ap.add_argument("--config", default=os.path.join(HERE, "ch3_config.json"))
     ap.add_argument("--solver", default=None, help="override solver, e.g. ECOS or CLARABEL")
     ap.add_argument("--capacities", type=int, nargs="+", default=None)
@@ -475,8 +478,15 @@ def main():
     ap.add_argument("--with-heuristics", action="store_true", help="asrun mode: also LLF and RR, as in the notebooks")
     ap.add_argument("--quick", action="store_true", help="smoke test: capacities 40 and 60 only")
     ap.add_argument("--out", default=os.path.join(os.path.dirname(HERE), "results", "ch3_rerun"))
+    ap.add_argument("--workers", type=int, default=None, help="final mode: runs at the same time (default: half the CPU threads, at most 8)")
     args = ap.parse_args()
     cfg = load_config(args.config)
+    if args.mode == "final":
+        if args.capacities or args.station_seeds or args.with_heuristics:
+            ap.error("--mode final takes its settings from ch3_config.json; only --solver, --workers, --quick and --out can be added")
+        import ch3_final
+
+        sys.exit(ch3_final.run_final(args, cfg))
     if args.quick and not args.capacities:
         args.capacities = [40, 60]
 
