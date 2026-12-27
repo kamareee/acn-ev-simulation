@@ -1,0 +1,15 @@
+label,algorithm,queue,capacity_kw,station_seed,solver,rerun_fleet_energy_pct,notebook_fleet_energy_pct,diff_pp,rerun_cost,notebook_cost,rerun_peak_kw,notebook_peak_kw
+Uncontrolled,unctrl,fcfs,40,0,,100.0,100.0,0.0,14.9796,14.98,78.851,78.851
+MPC-withoutAQ (FCFS queue),mpc,fcfs,40,0,ECOS,71.237,71.996,-0.759,10.9702,11.059,35.07,37.56
+AQ-MPC (as run),mpc,aq,40,0,ECOS,71.997,71.538,0.459,11.1039,10.967,35.07,39.84
+LLF,llf,fcfs,40,0,,71.599,71.64,-0.041,11.0443,11.119,35.905,36.11
+LLF,llf,aq,40,0,,74.493,81.074,-6.581,11.5029,12.601,35.905,35.905
+Round Robin,rr,fcfs,40,0,,71.39,70.498,0.892,10.9446,10.775,36.105,36.105
+Round Robin,rr,aq,40,0,,78.921,78.952,-0.031,12.1471,12.151,36.105,36.105
+Uncontrolled,unctrl,fcfs,85,0,,100.0,100.0,0.0,14.9796,14.98,78.851,78.851
+MPC-withoutAQ (FCFS queue),mpc,fcfs,85,0,ECOS,72.226,72.275,-0.049,10.881,10.889,57.485,57.485
+AQ-MPC (as run),mpc,aq,85,0,ECOS,73.093,73.125,-0.032,11.0404,11.046,57.485,57.485
+LLF,llf,fcfs,85,0,,71.674,71.674,0.0,10.9319,10.932,44.0,44.0
+LLF,llf,aq,85,0,,88.844,88.844,0.0,13.6093,13.609,55.0,55.0
+Round Robin,rr,fcfs,85,0,,71.674,71.674,0.0,10.9319,10.932,44.0,44.0
+Round Robin,rr,aq,85,0,,88.844,88.844,0.0,13.6093,13.609,55.0,55.0

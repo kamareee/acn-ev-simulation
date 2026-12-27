@@ -5,6 +5,9 @@ the adaptive queue) from the code that produced the CPESE paper, and writes tidy
 CSVs. Defaults reproduce the notebooks as they were run. Everything the thesis
 text describes but the notebooks did not do is available as an opt-in option.
 
+The final results (CSV files, figures and a column guide) are in
+[`final_results_ecos/`](final_results_ecos/README.md).
+
 ## Final thesis runs (Windows)
 
 You need Git, [uv](https://docs.astral.sh/uv/) and a MOSEK licence file at

@@ -1,0 +1,5 @@
+capacity_kw,tariff,sigma,fleet_delivered_kwh,priority_energy_pct,total_cost,cost_per_kwh,kwh_peak
+45,aud_ch4,700,177.9243,99.822,42.824,0.2408,56.3725
+45,aud_ch4,1050,177.9412,99.822,42.8568,0.241,56.6376
+45,flat,700,151.7144,99.822,34.3254,0.2262,93.4525
+45,flat,1050,151.6798,99.822,34.3176,0.2262,93.66

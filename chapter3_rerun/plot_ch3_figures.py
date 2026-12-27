@@ -1,6 +1,6 @@
 """Draw the Chapter 3 figures (R3-E) from the results of `run_ch3.py --mode final`.
 
-    uv run python plot_ch3_figures.py                       # newest final_MOSEK results
+    uv run python plot_ch3_figures.py                       # MOSEK results, if you ran them
     uv run python plot_ch3_figures.py --results FOLDER      # any other results folder
 
 Every value comes from the saved CSV files or ch3_config.json; nothing is typed
@@ -191,10 +191,23 @@ def tables(runs, out):
             row[c], row[c + "_ci95"] = round(m, 4), round(ci, 4)
         rows.append(row)
     pd.DataFrame(rows).to_csv(os.path.join(out, "ch3_table_main.csv"), index=False)
+    # Same day, same EVs: AQ-MPC minus each comparison rule, in percentage points.
+    m = a[a.algorithm == "mpc"]
+    rows = []
+    for (sh, cap), g in m.groupby(["scenario", "capacity_kw"]):
+        for c in ("priority_energy_pct", "nonpriority_energy_pct", "fleet_energy_pct", "cost_per_kwh"):
+            w = g.pivot(index="session_set", columns="queue", values=c)
+            for q in [q for q in w.columns if q != "aq_priority"]:
+                d = (w["aq_priority"] - w[q]).dropna()
+                mean, ci = mean_ci(d)
+                rows.append(dict(priority_share=sh, capacity_kw=cap, measure=c, compared_with=q, days=len(d),
+                                 mean_difference=round(mean, 4), ci95=round(ci, 4), smallest=round(d.min(), 4),
+                                 largest=round(d.max(), 4), days_aq_mpc_higher=int((d > 1e-6).sum())))
+    pd.DataFrame(rows).to_csv(os.path.join(out, "ch3_table_paired.csv"), index=False)
     c = runs[runs.part == "C"].groupby(["capacity_kw", "tariff", "sigma"])[
         ["fleet_delivered_kwh", "priority_energy_pct", "total_cost", "cost_per_kwh", "kwh_peak"]].mean().round(4)
     c.to_csv(os.path.join(out, "ch3_table_sensitivity.csv"))
-    print("  ch3_table_main.csv, ch3_table_sensitivity.csv")
+    print("  ch3_table_main.csv, ch3_table_paired.csv, ch3_table_sensitivity.csv")
 
 
 def main():
@@ -210,7 +223,7 @@ def main():
     with open(os.path.join(args.results, "manifest.json")) as fh:
         man = json.load(fh)
     print(f"Results: {man['solver']}, {man['runs_ok']} of {man['runs_expected']} runs. Figures in {out}")
-    if man["solver"] != "MOSEK" or man["runs_failed"]:
+    if "quick" in os.path.basename(os.path.normpath(args.results)) or man["runs_failed"]:
         print("  NOTE: test or incomplete results. Do not use these figures in the thesis.")
     runs, sess, cur, rates = (pd.read_csv(os.path.join(args.results, f))
                               for f in ("runs.csv", "sessions.csv", "phase_currents.csv", "charging_rates.csv"))
