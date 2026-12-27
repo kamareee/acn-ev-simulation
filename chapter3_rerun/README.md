@@ -15,8 +15,8 @@ winget install --id=astral-sh.uv -e      # once; then open a new PowerShell wind
 git clone --branch ch3-rerun-script https://github.com/kamareee/acn-ev-simulation.git
 cd acn-ev-simulation\chapter3_rerun
 uv sync                                                # installs everything
-uv run python run_ch3.py --mode final --quick          # short test, 46 runs
-uv run python run_ch3.py --mode final                  # full run, 1,754 runs
+uv run python run_ch3.py --mode final --quick          # short test
+uv run python run_ch3.py --mode final                  # full run
 uv run python plot_ch3_figures.py                      # figures and tables
 ```
 
@@ -36,9 +36,9 @@ What `--mode final` runs (settings: `final_mode` in `ch3_config.json`):
 
 | part | what |
 | --- | --- |
-| A | 30 random days (`data/random_days_30.csv`) x 6 capacities x 4 queue rules, 20 % and 35 % priority. FCFS, EDF and uncontrolled ignore the priority list, so one run is reported for both shares |
-| B | the original CPESE day with the original SCE prices, 5 station draws, Scenario 1 only |
-| C | time-of-use against flat price x sigma 700, 875, 1050 on 5 random days |
+| A | the first 10 random days in `data/random_days_30.csv` x 4 capacities x 3 queue rules (plus the old rule at 45 kW), 20 % and 35 % priority. FCFS, EDF and uncontrolled ignore the priority list, so one run is reported for both shares |
+| B | the original CPESE day with the original SCE prices at 40 and 85 kW, Scenario 1 only |
+| C | time-of-use against flat price x sigma 700, 1050 on 3 random days at 45 kW |
 | D | phase currents and per-EV rates at 45 kW |
 | X | even-sharing term off, same days as C |
 

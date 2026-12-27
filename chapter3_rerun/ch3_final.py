@@ -6,9 +6,10 @@ Start it through run_ch3.py:
 
 What it runs (settings are in ch3_config.json, block "final_mode"):
 
-  R3-A  30 random days x 6 capacities x 4 queue rules, 20 % and 35 % priority
+  R3-A  10 random days x 4 capacities x 3 queue rules, 20 % and 35 % priority,
+        plus the old queue rule at one capacity
   R3-B  the original CPESE day with the original (California) prices
-  R3-C  time-of-use prices against a flat price, for three values of sigma
+  R3-C  time-of-use prices against a flat price, for two values of sigma, 3 days
   R3-D  phase currents at 45 kW with the true limits
   R3-X  even-sharing term switched off (the "on" case is already in R3-A)
 
@@ -56,7 +57,7 @@ def make_days(cfg, path):
     """Draw the random days and their priority EVs. Only needed once."""
     m = cfg["final_mode"]
     rows = []
-    for seed in range(m["days"]):
+    for seed in range(m["days_in_file"]):
         ss = R.sessions_from_gmm(cfg, m["sessions_per_day"], seed)
         pr = {int(100 * f): set(R.pick_priority(ss, [], f, seed)) for f in m["priority_shares"]}
         for s in ss:
@@ -87,7 +88,7 @@ def load_days(path):
 def build_jobs(cfg, args):
     m = cfg["final_mode"]
     days = load_days(os.path.join(HERE, DAYS_FILE))
-    n_days, caps, asrun_caps = m["days"], m["capacities_kw"], cfg["capacities_kw"]
+    n_days, caps, asrun_caps = m["days"], m["capacities_kw"], m["asrun_capacities_kw"]
     sens, asrun_seeds = m["sensitivity"], m["asrun_station_seeds"]
     if args.quick:
         n_days, caps, asrun_caps, asrun_seeds = 2, [40, 85], [40], [0]
@@ -113,9 +114,10 @@ def build_jobs(cfg, args):
             add("A", f"{tag}_unctrl", shares, algorithm="unctrl", queue="fcfs", capacity_kw=cap, **common)
             for q in ("fcfs", "edf"):
                 add("A", f"{tag}_{q}", shares, queue=q, capacity_kw=cap, **common)
-            for q in ("aq", "aq_priority"):
-                for sh in shares:
-                    add("A", f"{tag}_{q}_{sh[0][:-1]}", [sh], queue=q, capacity_kw=cap, **common)
+            for sh in shares:
+                add("A", f"{tag}_aq_priority_{sh[0][:-1]}", [sh], queue="aq_priority", capacity_kw=cap, **common)
+            if cap in m["old_queue_capacities_kw"]:  # queue as coded for the CPESE paper, for the footnote
+                add("A", f"{tag}_aq_20", shares[:1], queue="aq", capacity_kw=cap, **common)
 
     # R3-B: original day, original prices, original code
     s0 = R.sessions_from_csv(os.path.join(HERE, cfg["session_file"]))
