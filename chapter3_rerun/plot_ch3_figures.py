@@ -25,8 +25,8 @@ import ch3_extensions as ext  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 INK, INK2, GRID = "#191919", "#666666", "#e3e3e3"
 QUEUES = [  # key, name, colour, marker, line style: fixed for every figure
-    ("fcfs", "First come, first served", "#257de0", "o", "-"),
-    ("edf", "Earliest departure first", "#f47230", "s", "--"),
+    ("fcfs", "MPC without the adaptive queue", "#257de0", "o", "-"),
+    ("edf", "MPC, earliest departure first", "#f47230", "s", "--"),
     ("aq_priority", "AQ-MPC", "#00b894", "D", "-"),
 ]
 PHASES = [("A", "#257de0", "-"), ("B", "#f47230", "--"), ("C", "#00b894", "-.")]
@@ -74,7 +74,7 @@ def fig_demand(runs, out):
     shares = sorted(a.scenario.unique())
     fig, axes = plt.subplots(2, len(shares), figsize=(3.3 * len(shares), 5.0), sharex=True, sharey=True, squeeze=False)
     for j, sh in enumerate(shares):
-        for i, (col, who) in enumerate((("priority_energy_pct", "Priority EVs"), ("nonpriority_energy_pct", "Other EVs"))):
+        for i, (col, who) in enumerate((("priority_energy_pct", "Priority vehicles"), ("nonpriority_energy_pct", "Non-priority vehicles"))):
             ax = axes[i][j]
             for k, (q, name, c, mk, ls) in enumerate(QUEUES):
                 g = a[(a.scenario == sh) & (a.queue == q)].groupby("capacity_kw")[col]
@@ -83,7 +83,7 @@ def fig_demand(runs, out):
                 x = np.array(caps) + (k - 1) * 0.8  # small shift so error bars do not overlap
                 ax.errorbar(x, m, yerr=None if np.isnan(ci).all() else ci, color=c, marker=mk, ls=ls, ms=5.5, mec="white",
                             mew=0.8, elinewidth=1, capsize=2, label=name)
-            ax.set_title(f"{who} ({sh} priority)", fontsize=9, color=INK, loc="left")
+            ax.set_title(f"{who} ({sh} marked as priority)", fontsize=9, color=INK, loc="left")
             ax.set_ylim(0, 105)
             ax.set_xticks(caps)
         axes[1][j].set_xlabel("Transformer capacity (kW)")
@@ -152,7 +152,7 @@ def fig_rate(rates, sessions, out):
 
 def fig_currents(cur, out):
     """Fig 3.6: transformer phase currents at 45 kW with the limits the optimiser used."""
-    cols = [("Uncontrolled", "D_asrun_20_unctrl"), ("AQ-MPC", "D_asrun_20_mpc")]
+    cols = [("Uncontrolled", "D_day00_unctrl"), ("AQ-MPC", "D_day00_mpc")]
     fig, axes = plt.subplots(2, 2, figsize=(6.8, 4.6), sharex=True, sharey="row")
     for j, (name, rid) in enumerate(cols):
         d = cur[cur.run_id.str.startswith(rid + "|")]
