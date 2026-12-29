@@ -1,0 +1,85 @@
+notebook,commit,simulator,Network Type,Algorithm,capacity,Energy Delivered (%),Demand met,Max Utilization (%),energy_cost,total_energy_delivered,Peak (kW),Current Unbalance
+Simulation_paper_8_EV_chargers.ipynb,0fe273c,modified (AQ),three_phase,Unctrl,35,100.000,100.0,225.287,14.980,211.530,78.851,0.399
+Simulation_paper_8_EV_chargers.ipynb,0fe273c,modified (AQ),three_phase,LLF,35,72.927,65.0,94.286,11.296,154.262,33.000,0.372
+Simulation_paper_8_EV_chargers.ipynb,0fe273c,modified (AQ),three_phase,RR,35,74.356,70.0,94.857,11.448,157.286,33.200,0.398
+Simulation_paper_8_EV_chargers.ipynb,0fe273c,modified (AQ),three_phase,MPC,35,72.036,65.0,96.643,11.227,152.378,33.825,0.391
+Simulation_paper_8_EV_chargers.ipynb,0fe273c,modified (AQ),three_phase,Unctrl,40,100.000,100.0,197.127,14.980,211.530,78.851,0.364
+Simulation_paper_8_EV_chargers.ipynb,0fe273c,modified (AQ),three_phase,LLF,40,81.074,70.0,89.762,12.601,171.496,35.905,0.430
+Simulation_paper_8_EV_chargers.ipynb,0fe273c,modified (AQ),three_phase,RR,40,78.952,75.0,90.262,12.151,167.008,36.105,0.443
+Simulation_paper_8_EV_chargers.ipynb,0fe273c,modified (AQ),three_phase,MPC,40,71.538,65.0,99.600,10.967,151.325,39.840,0.342
+Simulation_paper_8_EV_chargers.ipynb,0fe273c,modified (AQ),three_phase,Unctrl,45,100.000,100.0,175.224,14.980,211.530,78.851,0.355
+Simulation_paper_8_EV_chargers.ipynb,0fe273c,modified (AQ),three_phase,LLF,45,88.754,75.0,88.544,13.701,187.740,39.845,0.364
+Simulation_paper_8_EV_chargers.ipynb,0fe273c,modified (AQ),three_phase,RR,45,79.060,80.0,91.300,12.126,167.235,41.085,0.432
+Simulation_paper_8_EV_chargers.ipynb,0fe273c,modified (AQ),three_phase,MPC,45,72.068,70.0,83.922,11.094,152.446,37.765,0.392
+Simulation_paper_8_EV_chargers.ipynb,0fe273c,modified (AQ),three_phase,Unctrl,50,100.000,100.0,157.701,14.980,211.530,78.851,0.338
+Simulation_paper_8_EV_chargers.ipynb,0fe273c,modified (AQ),three_phase,LLF,50,88.875,80.0,85.090,13.736,187.997,42.545,0.411
+Simulation_paper_8_EV_chargers.ipynb,0fe273c,modified (AQ),three_phase,RR,50,79.014,75.0,67.230,12.158,167.137,33.615,0.466
+Simulation_paper_8_EV_chargers.ipynb,0fe273c,modified (AQ),three_phase,MPC,50,73.123,75.0,80.510,11.246,154.677,40.255,0.385
+Simulation_paper_8_EV_chargers.ipynb,0fe273c,modified (AQ),three_phase,Unctrl,55,100.000,100.0,143.365,14.980,211.530,78.851,0.362
+Simulation_paper_8_EV_chargers.ipynb,0fe273c,modified (AQ),three_phase,LLF,55,78.892,65.0,80.000,12.081,166.880,44.000,0.445
+Simulation_paper_8_EV_chargers.ipynb,0fe273c,modified (AQ),three_phase,RR,55,88.933,85.0,89.418,13.639,188.120,49.180,0.409
+Simulation_paper_8_EV_chargers.ipynb,0fe273c,modified (AQ),three_phase,MPC,55,73.132,75.0,83.382,11.189,154.696,45.860,0.347
+Simulation_paper_8_EV_chargers.ipynb,0fe273c,modified (AQ),three_phase,Unctrl,60,100.000,100.0,131.418,14.980,211.530,78.851,0.326
+Simulation_paper_8_EV_chargers.ipynb,0fe273c,modified (AQ),three_phase,LLF,60,88.869,80.0,70.908,13.751,187.984,42.545,0.417
+Simulation_paper_8_EV_chargers.ipynb,0fe273c,modified (AQ),three_phase,RR,60,78.770,60.0,87.500,11.989,166.622,52.500,0.432
+Simulation_paper_8_EV_chargers.ipynb,0fe273c,modified (AQ),three_phase,MPC,60,73.131,75.0,78.850,11.145,154.694,47.310,0.426
+Simulation_paper_8_EV_chargers.ipynb,0fe273c,modified (AQ),three_phase,Unctrl,65,100.000,100.0,121.309,14.980,211.530,78.851,0.354
+Simulation_paper_8_EV_chargers.ipynb,0fe273c,modified (AQ),three_phase,LLF,65,88.877,80.0,78.546,13.647,188.000,51.055,0.383
+Simulation_paper_8_EV_chargers.ipynb,0fe273c,modified (AQ),three_phase,RR,65,88.844,80.0,84.615,13.609,187.932,55.000,0.403
+Simulation_paper_8_EV_chargers.ipynb,0fe273c,modified (AQ),three_phase,MPC,65,73.117,75.0,85.562,11.062,154.664,55.615,0.415
+Simulation_paper_8_EV_chargers.ipynb,0fe273c,modified (AQ),three_phase,Unctrl,70,100.000,100.0,112.644,14.980,211.530,78.851,0.345
+Simulation_paper_8_EV_chargers.ipynb,0fe273c,modified (AQ),three_phase,LLF,70,88.836,80.0,78.271,13.615,187.914,54.790,0.389
+Simulation_paper_8_EV_chargers.ipynb,0fe273c,modified (AQ),three_phase,RR,70,88.844,80.0,78.571,13.609,187.932,55.000,0.378
+Simulation_paper_8_EV_chargers.ipynb,0fe273c,modified (AQ),three_phase,MPC,70,73.084,70.0,78.557,11.071,154.594,54.990,0.393
+Simulation_paper_8_EV_chargers.ipynb,0fe273c,modified (AQ),three_phase,Unctrl,75,100.000,100.0,105.134,14.980,211.530,78.851,0.379
+Simulation_paper_8_EV_chargers.ipynb,0fe273c,modified (AQ),three_phase,LLF,75,88.844,80.0,58.667,13.648,187.932,44.000,0.454
+Simulation_paper_8_EV_chargers.ipynb,0fe273c,modified (AQ),three_phase,RR,75,88.844,80.0,73.333,13.609,187.932,55.000,0.402
+Simulation_paper_8_EV_chargers.ipynb,0fe273c,modified (AQ),three_phase,MPC,75,73.134,75.0,76.647,11.047,154.699,57.485,0.417
+Simulation_paper_8_EV_chargers.ipynb,0fe273c,modified (AQ),three_phase,Unctrl,80,100.000,100.0,98.563,14.980,211.530,78.851,0.369
+Simulation_paper_8_EV_chargers.ipynb,0fe273c,modified (AQ),three_phase,LLF,80,88.844,80.0,68.750,13.609,187.932,55.000,0.417
+Simulation_paper_8_EV_chargers.ipynb,0fe273c,modified (AQ),three_phase,RR,80,88.844,80.0,68.750,13.609,187.932,55.000,0.390
+Simulation_paper_8_EV_chargers.ipynb,0fe273c,modified (AQ),three_phase,MPC,80,73.142,75.0,71.856,11.048,154.716,57.485,0.390
+Simulation_paper_8_EV_chargers.ipynb,0fe273c,modified (AQ),three_phase,Unctrl,85,100.000,100.0,92.765,14.980,211.530,78.851,0.331
+Simulation_paper_8_EV_chargers.ipynb,0fe273c,modified (AQ),three_phase,LLF,85,88.844,80.0,64.706,13.609,187.932,55.000,0.380
+Simulation_paper_8_EV_chargers.ipynb,0fe273c,modified (AQ),three_phase,RR,85,88.844,80.0,64.706,13.609,187.932,55.000,0.431
+Simulation_paper_8_EV_chargers.ipynb,0fe273c,modified (AQ),three_phase,MPC,85,73.125,75.0,67.629,11.046,154.682,57.485,0.360
+Simulation_paper_8_EV_chargers_withoutAQ.ipynb,daa68ab,acnsim stock (no AQ),three_phase,Unctrl,40,100.000,100.0,197.127,14.980,211.530,78.851,0.382
+Simulation_paper_8_EV_chargers_withoutAQ.ipynb,daa68ab,acnsim stock (no AQ),three_phase,LLF,40,71.640,65.0,90.275,11.119,151.539,36.110,0.416
+Simulation_paper_8_EV_chargers_withoutAQ.ipynb,daa68ab,acnsim stock (no AQ),three_phase,RR,40,70.498,65.0,90.262,10.775,149.125,36.105,0.408
+Simulation_paper_8_EV_chargers_withoutAQ.ipynb,daa68ab,acnsim stock (no AQ),three_phase,MPC_withoutAQ,40,71.996,65.0,93.900,11.059,152.292,37.560,0.400
+Simulation_paper_8_EV_chargers_withoutAQ.ipynb,daa68ab,acnsim stock (no AQ),three_phase,Unctrl,45,100.000,100.0,175.224,14.980,211.530,78.851,0.331
+Simulation_paper_8_EV_chargers_withoutAQ.ipynb,daa68ab,acnsim stock (no AQ),three_phase,LLF,45,71.681,65.0,83.467,11.112,151.627,37.560,0.449
+Simulation_paper_8_EV_chargers_withoutAQ.ipynb,daa68ab,acnsim stock (no AQ),three_phase,RR,45,71.160,65.0,91.300,10.919,150.525,41.085,0.432
+Simulation_paper_8_EV_chargers_withoutAQ.ipynb,daa68ab,acnsim stock (no AQ),three_phase,MPC_withoutAQ,45,71.546,70.0,100.522,10.914,151.341,45.235,0.367
+Simulation_paper_8_EV_chargers_withoutAQ.ipynb,daa68ab,acnsim stock (no AQ),three_phase,Unctrl,50,100.000,100.0,157.701,14.980,211.530,78.851,0.349
+Simulation_paper_8_EV_chargers_withoutAQ.ipynb,daa68ab,acnsim stock (no AQ),three_phase,LLF,50,71.623,60.0,73.050,11.047,151.505,36.525,0.460
+Simulation_paper_8_EV_chargers_withoutAQ.ipynb,daa68ab,acnsim stock (no AQ),three_phase,RR,50,71.674,65.0,88.000,10.932,151.612,44.000,0.375
+Simulation_paper_8_EV_chargers_withoutAQ.ipynb,daa68ab,acnsim stock (no AQ),three_phase,MPC_withoutAQ,50,71.816,75.0,94.620,10.929,151.911,47.310,0.380
+Simulation_paper_8_EV_chargers_withoutAQ.ipynb,daa68ab,acnsim stock (no AQ),three_phase,Unctrl,55,100.000,100.0,143.365,14.980,211.530,78.851,0.357
+Simulation_paper_8_EV_chargers_withoutAQ.ipynb,daa68ab,acnsim stock (no AQ),three_phase,LLF,55,71.697,65.0,79.618,10.938,151.660,43.790,0.418
+Simulation_paper_8_EV_chargers_withoutAQ.ipynb,daa68ab,acnsim stock (no AQ),three_phase,RR,55,71.674,65.0,80.000,10.932,151.612,44.000,0.390
+Simulation_paper_8_EV_chargers_withoutAQ.ipynb,daa68ab,acnsim stock (no AQ),three_phase,MPC_withoutAQ,55,72.266,75.0,90.555,10.963,152.865,49.805,0.368
+Simulation_paper_8_EV_chargers_withoutAQ.ipynb,daa68ab,acnsim stock (no AQ),three_phase,Unctrl,60,100.000,100.0,131.418,14.980,211.530,78.851,0.345
+Simulation_paper_8_EV_chargers_withoutAQ.ipynb,daa68ab,acnsim stock (no AQ),three_phase,LLF,60,71.658,65.0,73.333,10.929,151.577,44.000,0.425
+Simulation_paper_8_EV_chargers_withoutAQ.ipynb,daa68ab,acnsim stock (no AQ),three_phase,RR,60,71.649,65.0,73.333,10.929,151.559,44.000,0.403
+Simulation_paper_8_EV_chargers_withoutAQ.ipynb,daa68ab,acnsim stock (no AQ),three_phase,MPC_withoutAQ,60,72.275,75.0,90.617,10.933,152.883,54.370,0.357
+Simulation_paper_8_EV_chargers_withoutAQ.ipynb,daa68ab,acnsim stock (no AQ),three_phase,Unctrl,65,100.000,100.0,121.309,14.980,211.530,78.851,0.376
+Simulation_paper_8_EV_chargers_withoutAQ.ipynb,daa68ab,acnsim stock (no AQ),three_phase,LLF,65,71.674,65.0,67.692,10.932,151.612,44.000,0.413
+Simulation_paper_8_EV_chargers_withoutAQ.ipynb,daa68ab,acnsim stock (no AQ),three_phase,RR,65,71.674,65.0,67.692,10.932,151.612,44.000,0.420
+Simulation_paper_8_EV_chargers_withoutAQ.ipynb,daa68ab,acnsim stock (no AQ),three_phase,MPC_withoutAQ,65,72.274,75.0,84.285,10.917,152.881,54.785,0.426
+Simulation_paper_8_EV_chargers_withoutAQ.ipynb,daa68ab,acnsim stock (no AQ),three_phase,Unctrl,70,100.000,100.0,112.644,14.980,211.530,78.851,0.372
+Simulation_paper_8_EV_chargers_withoutAQ.ipynb,daa68ab,acnsim stock (no AQ),three_phase,LLF,70,71.674,65.0,62.857,10.932,151.612,44.000,0.394
+Simulation_paper_8_EV_chargers_withoutAQ.ipynb,daa68ab,acnsim stock (no AQ),three_phase,RR,70,71.674,65.0,62.857,10.932,151.612,44.000,0.411
+Simulation_paper_8_EV_chargers_withoutAQ.ipynb,daa68ab,acnsim stock (no AQ),three_phase,MPC_withoutAQ,70,72.267,75.0,82.121,10.887,152.866,57.485,0.344
+Simulation_paper_8_EV_chargers_withoutAQ.ipynb,daa68ab,acnsim stock (no AQ),three_phase,Unctrl,75,100.000,100.0,105.134,14.980,211.530,78.851,0.357
+Simulation_paper_8_EV_chargers_withoutAQ.ipynb,daa68ab,acnsim stock (no AQ),three_phase,LLF,75,71.674,65.0,58.667,10.932,151.612,44.000,0.349
+Simulation_paper_8_EV_chargers_withoutAQ.ipynb,daa68ab,acnsim stock (no AQ),three_phase,RR,75,71.674,65.0,58.667,10.932,151.612,44.000,0.439
+Simulation_paper_8_EV_chargers_withoutAQ.ipynb,daa68ab,acnsim stock (no AQ),three_phase,MPC_withoutAQ,75,72.267,75.0,75.540,10.893,152.866,56.655,0.431
+Simulation_paper_8_EV_chargers_withoutAQ.ipynb,daa68ab,acnsim stock (no AQ),three_phase,Unctrl,80,100.000,100.0,98.563,14.980,211.530,78.851,0.364
+Simulation_paper_8_EV_chargers_withoutAQ.ipynb,daa68ab,acnsim stock (no AQ),three_phase,LLF,80,71.674,65.0,55.000,10.932,151.612,44.000,0.467
+Simulation_paper_8_EV_chargers_withoutAQ.ipynb,daa68ab,acnsim stock (no AQ),three_phase,RR,80,71.674,65.0,55.000,10.932,151.612,44.000,0.409
+Simulation_paper_8_EV_chargers_withoutAQ.ipynb,daa68ab,acnsim stock (no AQ),three_phase,MPC_withoutAQ,80,72.275,75.0,71.856,10.889,152.883,57.485,0.368
+Simulation_paper_8_EV_chargers_withoutAQ.ipynb,daa68ab,acnsim stock (no AQ),three_phase,Unctrl,85,100.000,100.0,92.765,14.980,211.530,78.851,0.403
+Simulation_paper_8_EV_chargers_withoutAQ.ipynb,daa68ab,acnsim stock (no AQ),three_phase,LLF,85,71.674,65.0,51.765,10.932,151.612,44.000,0.436
+Simulation_paper_8_EV_chargers_withoutAQ.ipynb,daa68ab,acnsim stock (no AQ),three_phase,RR,85,71.674,65.0,51.765,10.932,151.612,44.000,0.449
+Simulation_paper_8_EV_chargers_withoutAQ.ipynb,daa68ab,acnsim stock (no AQ),three_phase,MPC_withoutAQ,85,72.275,75.0,67.629,10.889,152.883,57.485,0.389
